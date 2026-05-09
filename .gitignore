@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.env
+backend/uploads/
+backend/outputs/
+
+# Node
+frontend/node_modules/
+frontend/build/
+
+# OS
+.DS_Store
+*.log
+
+# IDE
+.vscode/
+.idea/
