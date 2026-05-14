@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OEM Glass &amp; Mirror — CRM</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#f9fafb;--surface:#ffffff;--surface2:#f3f4f6;--border:#e5e7eb;--border2:#d1d5db;
+  --text:#111827;--text2:#6b7280;--text3:#9ca3af;
+  --teal:#3a9e2f;--teal-light:#e8f7e5;--teal-dark:#2a7521;
+  --radius:8px;--radius-lg:12px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#0f1117;--surface:#1a1d27;--surface2:#22263a;--border:#2d3148;--border2:#3a3f5c;--text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;--teal-light:#0d2e0a;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--teal);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon i{color:#fff;font-size:18px}
+.logo-name{font-size:15px;font-weight:600;color:var(--text)}
+.logo-sub{font-size:11px;color:var(--text2)}
+.nav{display:flex;gap:4px}
+.nav-btn{border:none;background:transparent;padding:7px 16px;border-radius:var(--radius);font-size:13px;cursor:pointer;color:var(--text2);display:flex;align-items:center;gap:6px;font-family:inherit}
+.nav-btn.active{background:var(--surface2);color:var(--text);font-weight:500}
+.nav-btn:hover:not(.active){background:var(--surface2)}
+.topbar-right{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-family:inherit;transition:background 0.15s}
+.btn:hover{background:var(--surface2)}
+.btn-primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-primary:hover{background:var(--teal-dark)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:0.55;cursor:not-allowed}
+.content{padding:24px;max-width:1400px;margin:0 auto}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.stat-card{background:var(--surface2);border-radius:var(--radius);padding:14px 16px}
+.stat-label{font-size:11px;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;font-weight:500}
+.stat-val{font-size:22px;font-weight:600;color:var(--text);line-height:1}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:4px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.toolbar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search-box{position:relative}
+.search-box i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:15px;pointer-events:none}
+.search-box input{padding:8px 10px 8px 32px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;background:var(--surface);color:var(--text);font-family:inherit;width:220px}
+.search-box input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+select{padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;background:var(--surface);color:var(--text);font-family:inherit;cursor:pointer}
+select:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.lead-count{font-size:13px;font-weight:500;color:var(--text)}
+.table-wrap{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:940px}
+thead th{padding:10px 14px;text-align:left;font-size:11px;font-weight:600;color:var(--text2);border-bottom:1px solid var(--border);background:var(--surface2);text-transform:uppercase;letter-spacing:0.05em;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--surface2)}
+td{padding:11px 14px;vertical-align:middle;color:var(--text)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-won{background:#dcfce7;color:#166534}
+.badge-lost{background:#fee2e2;color:#991b1b}
+.badge-follow{background:#fef9c3;color:#854d0e}
+.badge-new{background:#dbeafe;color:#1e40af}
+.badge-quoted{background:#ede9fe;color:#5b21b6}
+.badge-noresp{background:#f1f5f9;color:#475569}
+@media(prefers-color-scheme:dark){
+  .badge-won{background:#14532d;color:#86efac}.badge-lost{background:#7f1d1d;color:#fca5a5}
+  .badge-follow{background:#422006;color:#fde68a}.badge-new{background:#1e3a5f;color:#93c5fd}
+  .badge-quoted{background:#2e1065;color:#c4b5fd}.badge-noresp{background:#1e2939;color:#94a3b8}
+}
+.action-row{display:flex;gap:4px}
+.icon-btn{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:transparent;border-radius:6px;cursor:pointer;color:var(--text2);font-size:15px;transition:background 0.1s}
+.icon-btn:hover{background:var(--surface2);color:var(--text)}
+.icon-btn.del:hover{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.empty{padding:56px 20px;text-align:center;color:var(--text2)}
+.empty i{font-size:32px;display:block;margin:0 auto 10px;opacity:0.4}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border2);width:100%;max-width:620px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.modal-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:1}
+.modal-title{font-size:15px;font-weight:600}
+.modal-body{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modal-body .full{grid-column:1/-1}
+.field label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;font-size:13px;padding:9px 11px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.field textarea{resize:vertical;min-height:64px}
+.modal-footer{padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:0;background:var(--surface)}
+.section-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:20px;margin-bottom:16px}
+.section-card h3{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:16px}
+.bar-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.bar-row:last-child{border-bottom:none}
+.bar-label{min-width:130px;color:var(--text2)}
+.bar-track{flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;background:var(--teal);border-radius:3px;transition:width 0.3s}
+.bar-count{font-weight:600;min-width:28px;text-align:right}
+.dash-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+/* Toast notification */
+.toast{position:fixed;bottom:24px;right:24px;background:#111;color:#fff;padding:10px 18px;border-radius:var(--radius);font-size:13px;z-index:999;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.toast.show{opacity:1}
+.toast.error{background:#991b1b}
+/* Sync indicator */
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#3a9e2f;display:inline-block;margin-right:6px;flex-shrink:0}
+.sync-dot.syncing{background:#f59e0b;animation:pulse 1s infinite}
+.sync-dot.error{background:#ef4444}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@media(max-width:600px){.modal-body{grid-template-columns:1fr}.modal-body .full{grid-column:1}.dash-2col{grid-template-columns:1fr}.nav-btn span{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-icon"><i class="ti ti-building"></i></div>
+    <div>
+      <div class="logo-name">OEM Glass &amp; Mirror</div>
+      <div class="logo-sub">Commercial &amp; Residential Pipeline</div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nav-btn active" onclick="switchTab('pipeline')" id="tab-pipeline"><i class="ti ti-list"></i> <span>Pipeline</span></button>
+    <button class="nav-btn" onclick="switchTab('dashboard')" id="tab-dashboard"><i class="ti ti-chart-bar"></i> <span>Dashboard</span></button>
+  </div>
+  <div class="topbar-right">
+    <span id="sync-status" style="display:flex;align-items:center;font-size:12px;color:var(--text2)">
+      <span class="sync-dot" id="sync-dot"></span><span id="sync-label">Live</span>
+    </span>
+    <button class="btn" onclick="exportCSV()"><i class="ti ti-download"></i> Export CSV</button>
+    <button class="btn btn-primary" onclick="openModal()"><i class="ti ti-plus"></i> Add lead</button>
+  </div>
+</div>
+
+<div class="content" id="pipeline-tab">
+  <div class="stat-grid" id="mini-stats"></div>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="search-box"><i class="ti ti-search"></i><input type="text" id="search-input" placeholder="Search name, phone, job..." oninput="renderTable()"></div>
+      <select id="filter-status" onchange="renderTable()">
+        <option value="">All statuses</option>
+        <option>New Lead</option><option>Quoted</option><option>Follow-Up</option>
+        <option>Closed - Won</option><option>Closed - Lost</option><option>No Response</option>
+      </select>
+      <select id="filter-type" onchange="renderTable()">
+        <option value="">All job types</option>
+        <option>Window Install</option><option>Door Glass</option><option>Mirror Install</option>
+        <option>Shower/Bath Glass</option><option>Custom Glass</option><option>Emergency Repair</option>
+        <option>Storefront</option><option>Commercial Project</option><option>Auto Glass</option><option>Other</option>
+      </select>
+      <select id="filter-comres" onchange="renderTable()">
+        <option value="">Com &amp; Res</option><option>Residential</option><option>Commercial</option>
+      </select>
+    </div>
+    <span class="lead-count" id="lead-count-label"></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th><th>Client</th><th>Phone</th><th>Job type</th>
+          <th>Description</th><th>Quote</th><th>Status</th>
+          <th>Follow-up date</th><th>Revenue</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="lead-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="content" id="dashboard-tab" style="display:none">
+  <div class="stat-grid" id="dash-stats"></div>
+  <div class="dash-2col">
+    <div class="section-card"><h3>Leads by status</h3><div id="status-breakdown"></div></div>
+    <div class="section-card"><h3>Jobs by type</h3><div id="job-breakdown"></div></div>
+  </div>
+  <div class="section-card">
+    <h3>Lead source</h3>
+    <div class="source-grid" id="source-breakdown"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">Add new lead</span>
+      <button class="icon-btn" onclick="closeModal()" aria-label="Close"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Date of call</label><input type="date" id="f-date"></div>
+      <div class="field"><label>Client name *</label><input type="text" id="f-name" placeholder="Full name or business"></div>
+      <div class="field"><label>Phone number</label><input type="text" id="f-phone" placeholder="(951) 555-0000"></div>
+      <div class="field"><label>Email</label><input type="text" id="f-email" placeholder="optional"></div>
+      <div class="field full"><label>Address / location</label><input type="text" id="f-address" placeholder="Street, City, State"></div>
+      <div class="field"><label>Commercial / Residential</label>
+        <select id="f-comres"><option>Residential</option><option>Commercial</option><option>Both</option></select>
+      </div>
+      <div class="field"><label>Job type</label>
+        <select id="f-jobtype">
+          <option>Window Install</option><option>Door Glass</option><option>Mirror Install</option>
+          <option>Shower/Bath Glass</option><option>Custom Glass</option><option>Emergency Repair</option>
+          <option>Storefront</option><option>Commercial Project</option><option>Auto Glass</option><option>Other</option>
+        </select>
+      </div>
+      <div class="field"><label>Lead source</label>
+        <select id="f-source"><option>Google Ad Call</option><option>Referral</option><option>Repeat Client</option><option>Walk-In</option><option>Other</option></select>
+      </div>
+      <div class="field"><label>Quote amount ($)</label><input type="number" id="f-quote" placeholder="0" min="0"></div>
+      <div class="field"><label>Status</label>
+        <select id="f-status">
+          <option>New Lead</option><option>Quoted</option><option>Follow-Up</option>
+          <option>Closed - Won</option><option>Closed - Lost</option><option>No Response</option>
+        </select>
+      </div>
+      <div class="field"><label>Follow-up date</label><input type="date" id="f-followdate"></div>
+      <div class="field"><label>Actual revenue ($)</label><input type="number" id="f-revenue" placeholder="0" min="0"></div>
+      <div class="field"><label>Payment method</label>
+        <select id="f-payment"><option value="">—</option><option>Cash</option><option>Check</option><option>Credit Card</option><option>Zelle</option><option>Venmo</option><option>Invoice - Net 30</option><option>Other</option></select>
+      </div>
+      <div class="field"><label>Referral given?</label>
+        <select id="f-referral"><option value="">—</option><option>Yes</option><option>No</option></select>
+      </div>
+      <div class="field full"><label>Job description</label><textarea id="f-desc" placeholder="What does the job involve? Scope, materials, location details..."></textarea></div>
+      <div class="field full"><label>Follow-up notes</label><textarea id="f-follownotes" placeholder="What was discussed, next steps, what they said..."></textarea></div>
+      <div class="field full"><label>Internal notes</label><textarea id="f-notes" placeholder="Priority level, referral info, anything else to track..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="save-btn" onclick="saveLead()">Save lead</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── Constants ────────────────────────────────────────────────────────────────
+const API = '';  // same origin — backend serves this file
+const STATUSES = ['New Lead','Quoted','Follow-Up','Closed - Won','Closed - Lost','No Response'];
+const JOB_TYPES = ['Window Install','Door Glass','Mirror Install','Shower/Bath Glass','Custom Glass','Emergency Repair','Storefront','Commercial Project','Auto Glass','Other'];
+const SOURCES = ['Google Ad Call','Referral','Repeat Client','Walk-In','Other'];
+const BADGE = {'New Lead':'badge-new','Quoted':'badge-quoted','Follow-Up':'badge-follow','Closed - Won':'badge-won','Closed - Lost':'badge-lost','No Response':'badge-noresp'};
+
+// ─── State ────────────────────────────────────────────────────────────────────
+let leads = [];
+let editingId = null;
+
+// ─── API helpers ──────────────────────────────────────────────────────────────
+function setSyncing(state) {
+  const dot = document.getElementById('sync-dot');
+  const lbl = document.getElementById('sync-label');
+  dot.className = 'sync-dot' + (state === 'syncing' ? ' syncing' : state === 'error' ? ' error' : '');
+  lbl.textContent = state === 'syncing' ? 'Saving…' : state === 'error' ? 'Error' : 'Live';
+}
+
+async function apiFetch(path, opts = {}) {
+  setSyncing('syncing');
+  try {
+    const res = await fetch(API + path, {
+      headers: { 'Content-Type': 'application/json' },
+      ...opts,
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    setSyncing('live');
+    if (res.status === 204) return null;
+    return res.json();
+  } catch (e) {
+    setSyncing('error');
+    throw e;
+  }
+}
+
+// ─── Load all leads from server ───────────────────────────────────────────────
+async function loadLeads() {
+  try {
+    leads = await apiFetch('/api/leads');
+    render();
+  } catch (e) {
+    showToast('Could not connect to server. Is the backend running?', true);
+  }
+}
+
+// ─── Formatters ───────────────────────────────────────────────────────────────
+function fmt$(n) { return n ? '$' + Number(n).toLocaleString() : '—'; }
+function fmtDate(d) { if (!d || d === '') return '—'; const p = d.split('-'); return p[1]+'/'+p[2]+'/'+p[0]; }
+function today() { return new Date().toISOString().slice(0, 10); }
+
+// ─── Stats ────────────────────────────────────────────────────────────────────
+function getStats() {
+  const won = leads.filter(l => l.status === 'Closed - Won');
+  const lost = leads.filter(l => l.status === 'Closed - Lost');
+  const total = won.length + lost.length;
+  const rev = won.reduce((s, l) => s + (+l.revenue || 0), 0);
+  const pipeline = leads.filter(l => !['Closed - Won','Closed - Lost'].includes(l.status)).reduce((s, l) => s + (+l.quote || 0), 0);
+  const cr = total ? Math.round(won.length / total * 100) : 0;
+  return [
+    {label:'Total leads', val:leads.length, sub:'all time'},
+    {label:'Closed won', val:won.length, sub:'jobs confirmed'},
+    {label:'Close rate', val:cr+'%', sub:'won vs lost'},
+    {label:'Revenue collected', val:fmt$(rev), sub:'received'},
+    {label:'Pipeline value', val:fmt$(pipeline), sub:'open quotes'},
+    {label:'Follow-ups due', val:leads.filter(l => l.status === 'Follow-Up').length, sub:'need callback'},
+  ];
+}
+
+function renderStats() {
+  const s = getStats();
+  const html = s.map(c => `<div class="stat-card"><div class="stat-label">${c.label}</div><div class="stat-val">${c.val}</div><div class="stat-sub">${c.sub}</div></div>`).join('');
+  document.getElementById('mini-stats').innerHTML = html;
+  document.getElementById('dash-stats').innerHTML = html;
+}
+
+// ─── Table ────────────────────────────────────────────────────────────────────
+function renderTable() {
+  const q = (document.getElementById('search-input').value || '').toLowerCase();
+  const st = document.getElementById('filter-status').value;
+  const jt = document.getElementById('filter-type').value;
+  const cr = document.getElementById('filter-comres').value;
+  const f = leads.filter(l => {
+    if (st && l.status !== st) return false;
+    if (jt && l.jobtype !== jt) return false;
+    if (cr && l.comres !== cr) return false;
+    if (q && !`${l.name} ${l.phone} ${l.jobtype} ${l.desc} ${l.address}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('lead-count-label').textContent = `${f.length} lead${f.length !== 1 ? 's' : ''}`;
+  const tbody = document.getElementById('lead-tbody');
+  if (!f.length) {
+    tbody.innerHTML = `<tr><td colspan="10"><div class="empty"><i class="ti ti-database-off"></i>No leads match your filters</div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = f.map(l => `
+    <tr>
+      <td style="font-size:12px;color:var(--text2);white-space:nowrap">${fmtDate(l.date)}</td>
+      <td>
+        <div style="font-weight:600">${l.name}</div>
+        <div style="font-size:11px;color:var(--text2)">${l.comres}${l.source ? ` · ${l.source}` : ''}</div>
+      </td>
+      <td style="font-size:12px;white-space:nowrap">${l.phone || '—'}</td>
+      <td style="font-size:12px;white-space:nowrap">${l.jobtype}</td>
+      <td style="font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text2)" title="${l.desc || ''}">${l.desc || '—'}</td>
+      <td style="font-weight:600;white-space:nowrap">${l.quote ? '$'+Number(l.quote).toLocaleString() : '—'}</td>
+      <td><span class="badge ${BADGE[l.status] || ''}">${l.status}</span></td>
+      <td style="font-size:12px;white-space:nowrap;color:${l.followdate ? 'var(--text)' : 'var(--text3)'}">${fmtDate(l.followdate)}</td>
+      <td style="font-weight:600;white-space:nowrap;color:${l.revenue ? '#0F6E56' : 'var(--text3)'}">${fmt$(l.revenue)}</td>
+      <td>
+        <div class="action-row">
+          <button class="icon-btn" onclick="editLead(${l.id})" aria-label="Edit"><i class="ti ti-edit"></i></button>
+          <button class="icon-btn del" onclick="deleteLead(${l.id})" aria-label="Delete"><i class="ti ti-trash"></i></button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+// ─── Dashboard ────────────────────────────────────────────────────────────────
+function renderDashboard() {
+  const sc = {}; STATUSES.forEach(s => sc[s] = 0);
+  leads.forEach(l => { if (l.status in sc) sc[l.status]++; });
+  const maxS = Math.max(...Object.values(sc), 1);
+  document.getElementById('status-breakdown').innerHTML = STATUSES.map(s => `
+    <div class="bar-row">
+      <span class="bar-label">${s}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(sc[s]/maxS*100)}%"></div></div>
+      <span class="bar-count">${sc[s]}</span>
+    </div>`).join('');
+
+  const jc = {}; JOB_TYPES.forEach(j => jc[j] = 0);
+  leads.forEach(l => { if (l.jobtype in jc) jc[l.jobtype]++; });
+  const maxJ = Math.max(...Object.values(jc), 1);
+  document.getElementById('job-breakdown').innerHTML = JOB_TYPES.filter(j => jc[j] > 0).map(j => `
+    <div class="bar-row">
+      <span class="bar-label">${j}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(jc[j]/maxJ*100)}%"></div></div>
+      <span class="bar-count">${jc[j]}</span>
+    </div>`).join('');
+
+  const src = {}; SOURCES.forEach(s => src[s] = 0);
+  leads.forEach(l => { if (l.source in src) src[l.source]++; });
+  document.getElementById('source-breakdown').innerHTML = SOURCES.map(s => `
+    <div class="stat-card" style="text-align:center">
+      <div class="stat-label">${s}</div>
+      <div class="stat-val">${src[s]}</div>
+    </div>`).join('');
+}
+
+function render() { renderStats(); renderTable(); renderDashboard(); }
+
+// ─── Tab switching ────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.getElementById('pipeline-tab').style.display = tab === 'pipeline' ? '' : 'none';
+  document.getElementById('dashboard-tab').style.display = tab === 'dashboard' ? '' : 'none';
+  document.getElementById('tab-pipeline').classList.toggle('active', tab === 'pipeline');
+  document.getElementById('tab-dashboard').classList.toggle('active', tab === 'dashboard');
+}
+
+// ─── Modal ────────────────────────────────────────────────────────────────────
+function openModal(lead = null) {
+  editingId = lead ? lead.id : null;
+  document.getElementById('modal-title').textContent = lead ? 'Edit lead' : 'Add new lead';
+  document.getElementById('f-date').value = lead ? lead.date : today();
+  document.getElementById('f-name').value = lead ? lead.name : '';
+  document.getElementById('f-phone').value = lead ? lead.phone : '';
+  document.getElementById('f-email').value = lead ? lead.email : '';
+  document.getElementById('f-address').value = lead ? lead.address : '';
+  document.getElementById('f-comres').value = lead ? lead.comres : 'Residential';
+  document.getElementById('f-jobtype').value = lead ? lead.jobtype : 'Window Install';
+  document.getElementById('f-source').value = lead ? lead.source : 'Google Ad Call';
+  document.getElementById('f-quote').value = lead ? (lead.quote || '') : '';
+  document.getElementById('f-status').value = lead ? lead.status : 'New Lead';
+  document.getElementById('f-followdate').value = lead ? (lead.followdate || '') : '';
+  document.getElementById('f-revenue').value = lead ? (lead.revenue || '') : '';
+  document.getElementById('f-payment').value = lead ? (lead.payment || '') : '';
+  document.getElementById('f-referral').value = lead ? (lead.referral || '') : '';
+  document.getElementById('f-desc').value = lead ? lead.desc : '';
+  document.getElementById('f-follownotes').value = lead ? lead.follownotes : '';
+  document.getElementById('f-notes').value = lead ? lead.notes : '';
+  document.getElementById('modal').classList.add('open');
+  setTimeout(() => document.getElementById('f-name').focus(), 100);
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+// ─── Save (create or update) ──────────────────────────────────────────────────
+async function saveLead() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('Client name is required.'); document.getElementById('f-name').focus(); return; }
+
+  const btn = document.getElementById('save-btn');
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+
+  const data = {
+    date: document.getElementById('f-date').value,
+    name,
+    phone: document.getElementById('f-phone').value.trim(),
+    email: document.getElementById('f-email').value.trim(),
+    address: document.getElementById('f-address').value.trim(),
+    comres: document.getElementById('f-comres').value,
+    jobtype: document.getElementById('f-jobtype').value,
+    source: document.getElementById('f-source').value,
+    quote: parseFloat(document.getElementById('f-quote').value) || 0,
+    status: document.getElementById('f-status').value,
+    followdate: document.getElementById('f-followdate').value,
+    revenue: parseFloat(document.getElementById('f-revenue').value) || 0,
+    payment: document.getElementById('f-payment').value,
+    referral: document.getElementById('f-referral').value,
+    desc: document.getElementById('f-desc').value.trim(),
+    follownotes: document.getElementById('f-follownotes').value.trim(),
+    notes: document.getElementById('f-notes').value.trim(),
+  };
+
+  try {
+    if (editingId) {
+      const updated = await apiFetch(`/api/leads/${editingId}`, { method: 'PUT', body: JSON.stringify(data) });
+      leads = leads.map(l => l.id === editingId ? updated : l);
+    } else {
+      const created = await apiFetch('/api/leads', { method: 'POST', body: JSON.stringify(data) });
+      leads.unshift(created);
+    }
+    closeModal();
+    render();
+    showToast(editingId ? 'Lead updated.' : 'Lead saved.');
+  } catch (e) {
+    showToast('Failed to save. Check your connection.', true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save lead';
+  }
+}
+
+// ─── Edit / Delete ────────────────────────────────────────────────────────────
+function editLead(id) {
+  const l = leads.find(l => l.id === id);
+  if (l) openModal(l);
+}
+
+async function deleteLead(id) {
+  if (!confirm('Delete this lead? This cannot be undone.')) return;
+  try {
+    await apiFetch(`/api/leads/${id}`, { method: 'DELETE' });
+    leads = leads.filter(l => l.id !== id);
+    render();
+    showToast('Lead deleted.');
+  } catch (e) {
+    showToast('Failed to delete. Check your connection.', true);
+  }
+}
+
+// ─── Export CSV (via server so all data is included) ─────────────────────────
+function exportCSV() {
+  window.open('/api/leads/export/csv', '_blank');
+}
+
+// ─── Toast ────────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.className = 'toast', 2800);
+}
+
+// ─── Auto-refresh every 30s so both users stay in sync ───────────────────────
+setInterval(loadLeads, 30000);
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+loadLeads();
+</script>
+</body>
+</html>
